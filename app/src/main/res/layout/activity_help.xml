@@ -34,8 +34,20 @@
         </com.google.android.material.card.MaterialCardView>
 
         <com.google.android.material.card.MaterialCardView
-            android:id="@+id/matrix"
+            android:id="@+id/issues"
             style="@style/AboutCard">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                style="@style/AboutItem"
+                android:text="@string/report_issue"
+                app:drawableStartCompat="@drawable/ic_github" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/matrix"
+            style="@style/AboutCard"
+            android:visibility="gone">
 
             <androidx.appcompat.widget.AppCompatTextView
                 style="@style/AboutItem"
@@ -48,7 +60,8 @@
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/mastodon"
-            style="@style/AboutCard">
+            style="@style/AboutCard"
+            android:visibility="gone">
 
             <androidx.appcompat.widget.AppCompatTextView
                 style="@style/AboutItem"
@@ -60,7 +73,8 @@
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/lemmy"
-            style="@style/AboutCard">
+            style="@style/AboutCard"
+            android:visibility="gone">
 
             <androidx.appcompat.widget.AppCompatTextView
                 style="@style/AboutItem"

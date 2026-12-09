@@ -14,18 +14,18 @@
 
 ---
 
-## Fase 2 — Rombak Total Branding `LibreTube` → `JejakTube` (Aplikasi & GitHub) (`[ ]` Prioritas Berikutnya)
+## Fase 2 — Rombak Total Branding `LibreTube` → `JejakTube` (Aplikasi & GitHub) (`[x]` Selesai)
 
 ### A. Branding Dalam Aplikasi Android
-- [ ] Ganti seluruh teks `LibreTube` → `JejakTube` di `app/src/main/res/values/strings.xml` (layar Welcome, Audio Only Mode, External Downloader, Sync Server, dll.) serta terjemahan Bahasa Indonesia (`values-in`) bila tersedia.
-- [ ] Rombak `AboutActivity.kt` & `activity_about.xml`: arahkan tautan ke `https://github.com/kutualayid/JejakTube`, bersihkan tautan upstream (`libretube.dev`, Weblate, Donate), sambil tetap mempertahankan atribusi kredit ke upstream LibreTube sesuai syarat lisensi GPL-3.0.
-- [ ] Rombak ikon aplikasi, adaptive icon, splash screen, pilihan ikon pada `IconsBottomSheet`, dan header logo (`AppIconHeader`) menggunakan identitas visual **JejakTube**.
-- [ ] Sesuaikan nama proyek di `settings.gradle.kts`, prefix nama file export backup, serta label notifikasi.
+- [x] Ganti seluruh teks `LibreTube` → `JejakTube` di `app/src/main/res/values/strings.xml` (layar Welcome, Audio Only Mode, External Downloader, Sync Server, dll.) serta terjemahan Bahasa Indonesia (`values-in`) bila tersedia.
+- [x] Rombak `AboutActivity.kt` & `activity_about.xml`: arahkan tautan ke `https://github.com/kutualayid/JejakTube`, bersihkan tautan upstream (`libretube.dev`, Weblate, Donate), sambil tetap mempertahankan atribusi kredit ke upstream LibreTube sesuai syarat lisensi GPL-3.0.
+- [x] Rombak ikon aplikasi, adaptive icon, splash screen, dan header logo (`AppIconHeader`) menggunakan identitas visual **JejakTube** (termasuk ikon adaptive dark/light & monochrome).
+- [x] Sesuaikan nama proyek di `settings.gradle.kts`, prefix nama file export backup (`jejaktube-backup-*.json`), dan endpoint update ke `kutualayid/JejakTube`.
 
 ### B. Branding Repositori GitHub (`kutualayid/JejakTube`)
-- [ ] Tulis ulang `README.md`, `CONTRIBUTING.md`, `PRIVACY_POLICY.md`, `RELEASE.md`, dan `SCREEN_SHOT.md` khusus **JejakTube** (dengan kredit GPL-3.0 kepada LibreTube).
-- [ ] Bersihkan `.github/FUNDING.yml` upstream, perbarui `.github/ISSUE_TEMPLATE/` (`config.yml`, `feature-request.yml`, `report_bug.yml`), serta rapikan `.github/workflows/ci.yml` dan `build-release.yml` (nama release & artifact `JejakTube`).
-- [ ] Bersihkan dan perbarui metadata `fastlane/` serta aset promosi di `assets/`.
+- [x] Tulis ulang `README.md`, `CONTRIBUTING.md`, `PRIVACY_POLICY.md`, `RELEASE.md`, dan `SCREEN_SHOT.md` khusus **JejakTube** (dengan kredit GPL-3.0 kepada LibreTube).
+- [x] Bersihkan `.github/FUNDING.yml` upstream, perbarui `.github/ISSUE_TEMPLATE/` (`feature-request.yml`, `report_bug.yml`), serta rapikan `.github/workflows/ci.yml` dan `build-release.yml` (nama release & artifact `JejakTube`).
+- [x] Perbarui metadata `fastlane/` (`title.txt`, `short_description.txt`, `full_description.txt`).
 
 ---
 

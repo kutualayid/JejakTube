@@ -1,5 +1,3 @@
-<i>LibreTube</i> is an alternative frontend for YouTube, focusing on user privacy and better watching experience. It doesn't require any YouTube account or Google Services installed on your device.
+<i>JejakTube</i> is an open-source, ad-free Android client for YouTube based on LibreTube (GPL-3.0), designed for privacy, smooth queue management, and a familiar watching experience without Google Services.
 <br />
-In comparison to YouTube, LibreTube has some additional features like SponsorBlock, DeArrow, Subscription Groups, Playlist bookmarks, and many more. Apart from that, you can subscribe to channels and create private playlists just as you're used to from YouTube.
-<br />
-LibreTube optionally allows you to use <a href='https://github.com/TeamPiped/Piped' target='_blank' rel='nofollow'>Piped</a> to load data and play videos for better privacy as well as syncing your subscriptions and playlists between different devices.
+Key features include persistent playback queues, 1-tap Play Next and Add to Queue controls, SponsorBlock, ReturnYouTubeDislike, DeArrow, background playback, offline downloads, subscription groups, and local playlists.

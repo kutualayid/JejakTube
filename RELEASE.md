@@ -1,21 +1,19 @@
-# Release instructions
-The following sections describe how to create a new release.
+# Release Instructions — JejakTube
 
-## Prerequirements
-Please note that for the process to work, the following requirements must be met:
-- All commit messages should follow the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) specification (anything else is ignored).
-- The following actions secrets have to be set (see [ilharp/sign-android-release](https://github.com/ilharp/sign-android-release)):
-  - `ANDROID_RELEASE_SIGNING_KEY`
-  - `ANDROID_RELEASE_KEY_ALIAS`
-  - `ANDROID_RELEASE_KEYSTORE_PASSWORD`
-  - `ANDROID_RELEASE_KEY_PASSWORD`
-- Additionally, GitHub actions workflows must be configured to have "Read and write permissions" in the repository's settings.
+Dokumen ini menjelaskan cara membuat rilis APK **JejakTube** melalui GitHub Actions (`build-release.yml`).
 
-## Release process
-1. Increment the `versionNumber` and `versionCode` in `build.gradle.kts`.
-2. Create a file `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` and write a short summary about the release into this file.
-3. Create and merge a pull request with the changes to `master`.
-4. Create a new tag from the `master` branch, e.g. via `git tag v0.0 && git push --tags`.
+## Prasyarat
+1. Secrets keystore berikut harus dikonfigurasi di **Settings → Secrets and variables → Actions** pada repo `kutualayid/JejakTube`:
+   - `ANDROID_RELEASE_SIGNING_KEY`
+   - `ANDROID_RELEASE_KEY_ALIAS`
+   - `ANDROID_RELEASE_KEYSTORE_PASSWORD`
+   - `ANDROID_RELEASE_KEY_PASSWORD`
+2. Aktifkan izin **"Read and write permissions"** untuk `GITHUB_TOKEN` di pengaturan GitHub Actions.
 
-## Post Release Process
-1. If the release is noteworthy, create a [Mastodon post](https://fosstodon.org/@libretube)
+## Langkah Rilis
+1. Naikkan `versionCode` dan `versionName` di `app/build.gradle.kts`.
+2. Tambahkan catatan rilis di `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`.
+3. Commit perubahan ke branch `master`.
+4. Buat tag versi (format `v*.*`, misalnya `git tag v1.0 && git push origin v1.0`) untuk memicu workflow **Build and release app** yang menghasilkan `JejakTube-release.apk`.
+
+*(Untuk build harian/uji coba tanpa keystore, gunakan workflow **CI** yang menghasilkan artifact `JejakTube-debug-apk`.)*
