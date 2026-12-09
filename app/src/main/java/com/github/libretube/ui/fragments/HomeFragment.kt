@@ -19,6 +19,7 @@ import com.github.libretube.constants.PreferenceKeys.HOME_TAB_CONTENT
 import com.github.libretube.databinding.FragmentHomeBinding
 import com.github.libretube.db.obj.PlaylistBookmark
 import com.github.libretube.enums.PlaylistType
+import com.github.libretube.extensions.dpToPx
 import com.github.libretube.extensions.toID
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.PreferenceHelper
@@ -49,6 +50,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     private val trendsViewModel: TrendsViewModel by activityViewModels()
 
     private val trendingAdapter = VideoCardsAdapter()
+    private val forYouAdapter = VideoCardsAdapter()
     private val feedAdapter = VideoCardsAdapter(columnWidthDp = 250f)
     private val watchingAdapter = VideoCardsAdapter(columnWidthDp = 250f)
     private val bookmarkAdapter = CarouselPlaylistAdapter(PlaylistType.PUBLIC)
@@ -68,6 +70,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         playlistsSnapHelper.attachToRecyclerView(binding.playlistsRV)
 
         binding.trendingRV.adapter = trendingAdapter
+        binding.forYouRV.adapter = forYouAdapter
         binding.featuredRV.adapter = feedAdapter
         binding.bookmarksRV.adapter = bookmarkAdapter
         binding.playlistsRV.adapter = playlistAdapter
@@ -86,6 +89,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         with(homeViewModel) {
             trending.observe(viewLifecycleOwner, ::showTrending)
             feed.observe(viewLifecycleOwner, ::showFeed)
+            forYou.observe(viewLifecycleOwner, ::showForYou)
             bookmarks.observe(viewLifecycleOwner, ::showBookmarks)
             playlists.observe(viewLifecycleOwner, ::showPlaylists)
             continueWatching.observe(viewLifecycleOwner, ::showContinueWatching)
@@ -225,6 +229,13 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         feedAdapter.submitList(feedVideos)
     }
 
+    private fun showForYou(streamItems: List<StreamItem>?) {
+        if (streamItems.isNullOrEmpty()) return
+
+        makeVisible(binding.forYouRV, binding.forYouTV)
+        forYouAdapter.submitList(streamItems)
+    }
+
     private fun showBookmarks(bookmarks: List<PlaylistBookmark>?) {
         if (bookmarks == null) return
 
@@ -323,11 +334,15 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             text = getString(R.string.home_filter_all)
             isCheckable = true
             isChecked = true
+            chipCornerRadius = 8f.dpToPx().toFloat()
+            chipStrokeWidth = 0f
             setOnClickListener {
                 binding.featuredTV.isVisible = homeViewModel.feed.value != null
                 binding.featuredRV.isVisible = homeViewModel.feed.value != null
                 binding.watchingTV.isVisible = homeViewModel.continueWatching.value != null
                 binding.watchingRV.isVisible = homeViewModel.continueWatching.value != null
+                binding.forYouTV.isVisible = !homeViewModel.forYou.value.isNullOrEmpty()
+                binding.forYouRV.isVisible = !homeViewModel.forYou.value.isNullOrEmpty()
                 binding.trendingTV.isVisible = homeViewModel.trending.value != null
                 binding.trendingRV.isVisible = homeViewModel.trending.value != null
                 binding.bookmarksTV.isVisible = homeViewModel.bookmarks.value != null
@@ -347,6 +362,8 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                 id = View.generateViewId()
                 text = getString(category.titleRes)
                 isCheckable = true
+                chipCornerRadius = 8f.dpToPx().toFloat()
+                chipStrokeWidth = 0f
                 tag = category.name
                 setOnClickListener {
                     if (currentCategory != category.name || homeViewModel.trending.value?.first != category) {

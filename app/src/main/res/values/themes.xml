@@ -50,6 +50,9 @@
         <item name="colorOnBackground">@color/red_md_theme_light_onBackground</item>
         <item name="colorSurface">@color/red_md_theme_light_surface</item>
         <item name="colorOnSurface">@color/red_md_theme_light_onSurface</item>
+        <item name="colorSurfaceContainerLow">@color/yt_light_surface_container</item>
+        <item name="colorSurfaceContainer">@color/yt_light_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/yt_light_surface_container_high</item>
         <item name="colorSurfaceVariant">@color/red_md_theme_light_surfaceVariant</item>
         <item name="colorOnSurfaceVariant">@color/red_md_theme_light_onSurfaceVariant</item>
         <item name="colorOutline">@color/red_md_theme_light_outline</item>

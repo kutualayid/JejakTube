@@ -63,15 +63,21 @@
 
     </style>
 
-    <style name="PlayerActionsButton" parent="@style/Widget.Material3.Button.ElevatedButton">
+    <style name="PlayerActionsButton" parent="@style/Widget.Material3.Button.TonalButton">
 
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginStart">4dp</item>
         <item name="android:layout_marginEnd">4dp</item>
+        <item name="android:minHeight">36dp</item>
+        <item name="android:insetTop">2dp</item>
+        <item name="android:insetBottom">2dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="cornerRadius">20dp</item>
+        <item name="backgroundTint">?attr/colorSurfaceContainerHigh</item>
         <item name="iconGravity">textStart</item>
-        <item name="android:textColor">?colorPrimary</item>
-        <item name="iconTint">?colorPrimary</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+        <item name="iconTint">?android:attr/textColorPrimary</item>
 
     </style>
 
@@ -107,8 +113,8 @@
     <style name="WatchProgress">
 
         <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">4dp</item>
-        <item name="android:background">?colorPrimaryDark</item>
+        <item name="android:layout_height">3dp</item>
+        <item name="android:background">@color/yt_red</item>
         <item name="android:visibility">gone</item>
 
     </style>
@@ -213,6 +219,10 @@
 
     <style name="PositiveButton" parent="Widget.Material3.Button">
         <item name="android:layout_marginStart">16dp</item>
+    </style>
+
+    <style name="YouTubeBottomNavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@android:color/transparent</item>
     </style>
 
 </resources>

@@ -586,4 +586,7 @@
     <string name="tooltip_queue">Queue</string>
     <string name="upstream_attribution">Based on LibreTube (GPL-3.0)</string>
     <string name="report_issue">Report an issue</string>
+    <string name="queue_empty">Queue is empty</string>
+    <string name="for_you">For you</string>
+    <string name="queue_summary">%1$d videos • %2$s</string>
 </resources>

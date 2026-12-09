@@ -22,6 +22,32 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
 
+            <LinearLayout
+                android:id="@+id/queue_header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingBottom="8dp">
+
+                <TextView
+                    android:id="@+id/queue_header_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/queue"
+                    android:textColor="?android:attr/textColorPrimary"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/queue_header_meta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="?android:attr/textColorSecondary"
+                    android:textSize="13sp" />
+
+            </LinearLayout>
+
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/options_recycler"
                 android:layout_width="match_parent"
@@ -47,6 +73,14 @@
                         android:layout_height="wrap_content"
                         android:tooltipText="@string/tooltip_repeat"
                         app:icon="@drawable/ic_repeat" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/shuffle"
+                        style="?materialIconButtonOutlinedStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:tooltipText="@string/shuffle"
+                        app:icon="@drawable/ic_shuffle" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/add_to_playlist"

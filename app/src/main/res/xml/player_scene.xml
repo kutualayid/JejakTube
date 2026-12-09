@@ -29,6 +29,10 @@
                 android:alpha="0"
                 motion:framePosition="95"
                 motion:motionTarget="@+id/title_textView" />
+            <KeyAttribute
+                android:alpha="0"
+                motion:framePosition="90"
+                motion:motionTarget="@+id/mini_player_progress" />
         </KeyFrameSet>
         <OnSwipe
             motion:dragDirection="dragDown"
@@ -54,7 +58,7 @@
         <Constraint
             android:id="@+id/main_container"
             android:layout_width="match_parent"
-            android:layout_height="54dp"
+            android:layout_height="56dp"
             motion:layout_constraintBottom_toBottomOf="parent"
             motion:layout_constraintEnd_toEndOf="parent"
             motion:layout_constraintHorizontal_bias="0.5"
@@ -116,5 +120,14 @@
             motion:layout_constraintEnd_toStartOf="@+id/play_imageView"
             motion:layout_constraintStart_toEndOf="@+id/player"
             motion:layout_constraintTop_toTopOf="@+id/play_imageView" />
+        <Constraint
+            android:id="@+id/mini_player_progress"
+            android:layout_width="0dp"
+            android:layout_height="2dp"
+            android:alpha="1"
+            android:visibility="visible"
+            motion:layout_constraintBottom_toBottomOf="@id/main_container"
+            motion:layout_constraintEnd_toEndOf="@id/main_container"
+            motion:layout_constraintStart_toStartOf="@id/main_container" />
     </ConstraintSet>
 </MotionScene>

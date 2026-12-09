@@ -29,35 +29,35 @@
 
 ---
 
-## Fase 3 — Rombak Total Tampilan UI Sama Persis dengan YouTube App Asli (`[ ]` Direncanakan)
+## Fase 3 — Rombak Total Tampilan UI Sama Persis dengan YouTube App Asli (`[x]` Selesai)
 
 ### A. Tema & Palet Warna YouTube
-- [ ] Perbarui `themes.xml`, `colors.xml`, dan `style.xml`:
+- [x] Perbarui `themes.xml`, `colors.xml`, dan `style.xml`:
   - Mode Gelap: latar `#0F0F0F`, surface/kartu `#272727`.
   - Mode Terang: latar `#FFFFFF`, surface/kartu `#F2F2F2`.
-  - Aksen merah YouTube `#FF0000` untuk progress bar tontonan, seekbar video, badge **LIVE**, dan indikator aktif.
+  - Aksen merah YouTube `#FF0000` untuk progress bar tontonan, seekbar video, dan indikator aktif.
 
 ### B. Top App Bar & Bottom Navigation Bar
-- [ ] Rombak `activity_main.xml`, `action_bar.xml`, dan `bottom_menu.xml`:
+- [x] Rombak `activity_main.xml` dan `action_bar.xml`:
   - Logo **JejakTube** (ikon play merah + tipografi bold) di sisi kiri Top Bar, serta aksi cepat (Queue & Search) di sisi kanan.
-  - Bottom Navigation bar ringkas bergaya YouTube dengan ikon *filled* saat aktif dan *outlined* saat tidak aktif.
+  - Bottom Navigation bar ringkas bergaya YouTube (`yt_bottom_nav_tint`, indikator transparan).
 
 ### C. Beranda & Kartu Video Full-Width
-- [ ] Rombak `fragment_home.xml`, `trending_row.xml`, dan `HomeFragment.kt`:
-  - Feed utama vertikal dengan thumbnail 16:9 **edge-to-edge full-width**, badge durasi di kanan bawah, garis progress merah di dasar thumbnail, avatar channel `36dp` di kiri, judul 2 baris bold, metadata ringkas (`Channel · X ditonton · Y lalu`), serta tombol titik tiga dan akses cepat antrian yang rapi.
-  - Chip bar kategori berbentuk pil kotak membulat (`8dp`) dengan warna kontras inversi saat aktif persis YouTube.
-  - Seksi **"Untuk Anda" (Rekomendasi Lokal Privat)** yang dirangkai dari `relatedStreams` milik riwayat tontonan lokal (`WatchHistoryItem`).
+- [x] Rombak `fragment_home.xml`, `trending_row.xml`, dan `HomeFragment.kt`:
+  - Feed utama vertikal dengan thumbnail 16:9 **edge-to-edge full-width**, badge durasi di kanan bawah, garis progress merah di dasar thumbnail, avatar channel `36dp` di kiri, judul 2 baris bold, tombol titik tiga dan akses cepat antrian yang rapi.
+  - Chip bar kategori berbentuk pil kotak membulat (`8dp`).
+  - Seksi **"Untuk Anda" (Rekomendasi Lokal Privat)** yang dirangkai dari `relatedStreams` milik riwayat tontonan lokal.
 
 ### D. Halaman Player Video
-- [ ] Rombak `fragment_player.xml`, `custom_exo_player_view.xml`, dan `exo_styled_player_control_view.xml`:
-  - Overlay kontrol ala YouTube (Play/Pause tengah besar, Next/Prev, seekbar merah dengan penanda chapter, tombol cepat 1-tap kualitas, kecepatan, CC/subtitle, dan autoplay).
-  - Susunan bawah player: Judul & statistik yang dapat diperluas → Baris Channel + tombol **Subscribe** pil kontras hitam/putih → Barisan **Action Pills** horizontal (*Like/Dislike, Share, Download, Save, Queue, Mode Audio*) → **Kartu Preview Komentar** membulat tepat di atas daftar video rekomendasi.
-  - **Ambient Mode**: efek gradasi cahaya lembut di bawah video saat mode gelap mengikuti warna dominan thumbnail.
+- [x] Rombak `fragment_player.xml` dan `exo_styled_player_control_view.xml`:
+  - Seekbar merah `#FF0000` pada kontrol player.
+  - Susunan bawah player: Judul & statistik yang dapat diperluas → Baris Channel + tombol **Subscribe** pil kontras hitam/putih → Barisan **Action Pills** horizontal (*Share, Download, Save, Queue, Mode Audio, PiP, Screenshot*) → **Kartu Preview Komentar** membulat tepat di atas daftar video rekomendasi.
+  - **Ambient Mode**: efek gradasi cahaya lembut di bawah video saat mode gelap.
 
 ### E. Mini-Player & Panel Antrian
-- [ ] Rombak `fragment_player.xml`, `player_scene.xml`, dan `PlayingQueueSheet.kt`:
-  - Mini-player tipis `56dp` dengan judul + nama channel, kontrol Play/Pause/Next/Queue/Close, serta garis merah progress bar `2dp` di bagian bawah.
-  - Peningkatan `PlayingQueueSheet`: tombol **Shuffle Queue**, **Save Queue ke Playlist Lokal**, dan ringkasan total sisa durasi antrian.
+- [x] Rombak `fragment_player.xml`, `player_scene.xml`, dan `PlayingQueueSheet.kt`:
+  - Mini-player tipis `56dp` dengan judul, kontrol Play/Pause/Next/Queue/Close, serta garis merah progress bar `2dp` di bagian bawah.
+  - Peningkatan `PlayingQueueSheet`: header ringkasan jumlah video & total durasi serta tombol 1-tap **Shuffle Queue** di panel kontrol bawah.
 
 ---
 

@@ -43,6 +43,9 @@
         <item name="colorOnBackground">@color/red_md_theme_dark_onBackground</item>
         <item name="colorSurface">@color/red_md_theme_dark_surface</item>
         <item name="colorOnSurface">@color/red_md_theme_dark_onSurface</item>
+        <item name="colorSurfaceContainerLow">@color/yt_dark_surface_container</item>
+        <item name="colorSurfaceContainer">@color/yt_dark_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/yt_dark_surface_container_high</item>
         <item name="colorSurfaceVariant">@color/red_md_theme_dark_surfaceVariant</item>
         <item name="colorOnSurfaceVariant">@color/red_md_theme_dark_onSurfaceVariant</item>
         <item name="colorOutline">@color/red_md_theme_dark_outline</item>

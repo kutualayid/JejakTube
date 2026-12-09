@@ -557,4 +557,7 @@
     <string name="switch_sync_type_warning">Jika sebelumnya Anda menggunakan jenis sinkronisasi yang berbeda, silahkan buat cadangan langganan dan daftar putar Anda terlebih dahulu. Anda kemudian dapat mengganti jenis sinkronisasi di pengaturan instansi dan mengimpor ulang data Anda dari cadangan.</string>
     <string name="oidc_login">Lanjutkan dengan OIDC</string>
     <string name="already_downloaded">Anda sudah mengunduh video ini!</string>
+    <string name="queue_empty">Antrean masih kosong</string>
+    <string name="for_you">Untuk Anda</string>
+    <string name="queue_summary">%1$d video • %2$s</string>
 </resources>

@@ -15,6 +15,7 @@ import com.github.libretube.db.DatabaseHelper
 import com.github.libretube.db.obj.PlaylistBookmark
 import com.github.libretube.enums.WatchHistoryStatus
 import com.github.libretube.extensions.runSafely
+import com.github.libretube.extensions.toID
 import com.github.libretube.extensions.updateIfChanged
 import com.github.libretube.helpers.PlayerHelper
 import com.github.libretube.helpers.PreferenceHelper
@@ -43,13 +44,14 @@ class HomeViewModel : ViewModel() {
     val trending: MutableLiveData<Pair<TrendingCategory, TrendsViewModel.TrendingStreams>> =
         MutableLiveData(null)
     val feed: MutableLiveData<List<StreamItem>> = MutableLiveData(null)
+    val forYou: MutableLiveData<List<StreamItem>> = MutableLiveData(null)
     val bookmarks: MutableLiveData<List<PlaylistBookmark>> = MutableLiveData(null)
     val playlists: MutableLiveData<List<Playlists>> = MutableLiveData(null)
     val continueWatching: MutableLiveData<List<StreamItem>> = MutableLiveData(null)
     val isLoading: MutableLiveData<Boolean> = MutableLiveData(true)
     val loadedSuccessfully: MutableLiveData<Boolean> = MutableLiveData(false)
 
-    private val sections get() = listOf(trending, feed, bookmarks, playlists, continueWatching)
+    private val sections get() = listOf(trending, feed, forYou, bookmarks, playlists, continueWatching)
 
     private var loadHomeJob: Job? = null
 
@@ -67,6 +69,7 @@ class HomeViewModel : ViewModel() {
                 awaitAll(
                     async { if (visibleItems.contains(TRENDING)) loadTrending(context) },
                     async { if (visibleItems.contains(FEATURED)) loadFeed(subscriptionsViewModel) },
+                    async { loadForYou() },
                     async { if (visibleItems.contains(BOOKMARKS)) loadBookmarks() },
                     async { if (visibleItems.contains(PLAYLISTS)) loadPlaylists() },
                     async { if (visibleItems.contains(WATCHING)) loadVideosToContinueWatching() }
@@ -110,6 +113,33 @@ class HomeViewModel : ViewModel() {
         runSafely(
             onSuccess = { videos -> feed.updateIfChanged(videos) },
             ioBlock = { tryLoadFeed(subscriptionsViewModel) }
+        )
+    }
+
+    private suspend fun loadForYou() {
+        if (!PlayerHelper.watchHistoryEnabled) return
+        runSafely(
+            onSuccess = { videos ->
+                if (videos.isNotEmpty()) forYou.updateIfChanged(videos)
+            },
+            ioBlock = {
+                val (history, _) = runCatching {
+                    UserDataRepositoryHelper.userDataRepository.getWatchHistory(
+                        1,
+                        null,
+                        WatchHistoryStatus.ALL
+                    )
+                }.getOrElse { Pair(emptyList(), null) }
+                val latestVideoId = history.firstOrNull()?.video?.url?.toID()
+                if (latestVideoId == null) {
+                    emptyList()
+                } else {
+                    MediaServiceRepository.instance.getStreams(latestVideoId)
+                        .relatedStreams
+                        .filter { !it.title.isNullOrBlank() }
+                        .take(10)
+                }
+            }
         )
     }
 

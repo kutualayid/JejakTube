@@ -22,8 +22,11 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
+            android:background="?android:colorBackground"
+            app:logo="@drawable/ic_jejaktube_toolbar_logo"
             app:menu="@menu/action_bar"
-            app:title="@string/app_name" />
+            app:title="@string/app_name"
+            app:titleMarginStart="8dp" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -31,11 +34,15 @@
         android:id="@+id/bottomNav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="?android:colorBackground"
+        app:itemActiveIndicatorStyle="@style/YouTubeBottomNavIndicator"
+        app:itemIconTint="@color/yt_bottom_nav_tint"
+        app:itemTextColor="@color/yt_bottom_nav_tint"
+        app:labelVisibilityMode="labeled"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:menu="@menu/bottom_menu"
-        app:labelVisibilityMode="selected" />
+        app:menu="@menu/bottom_menu" />
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/fragment"

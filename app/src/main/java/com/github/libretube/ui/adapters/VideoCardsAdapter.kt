@@ -77,10 +77,23 @@ class VideoCardsAdapter(private val columnWidthDp: Float? = null) :
         val fragmentManager = activity.supportFragmentManager
 
         holder.trendingRowBinding?.apply {
-            // set a fixed width for better visuals
+            // set a fixed width and rounded card margins for horizontal carousels, full-width edge-to-edge otherwise
             if (columnWidthDp != null) {
                 root.updateLayoutParams {
                     width = columnWidthDp.dpToPx()
+                }
+                thumbnailcard.radius = 8f.dpToPx().toFloat()
+                thumbnailcard.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                    marginStart = 8f.dpToPx()
+                    marginEnd = 8f.dpToPx()
+                    topMargin = 8f.dpToPx()
+                }
+            } else {
+                thumbnailcard.radius = 0f
+                thumbnailcard.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                    marginStart = 0
+                    marginEnd = 0
+                    topMargin = 0
                 }
             }
             watchProgress.setWatchProgressLength(videoId, video.duration ?: 0L)
@@ -130,16 +143,24 @@ class VideoCardsAdapter(private val columnWidthDp: Float? = null) :
                 Toast.makeText(context, R.string.added_to_queue, Toast.LENGTH_SHORT).show()
             }
 
-            root.setOnLongClickListener {
+            val openOptions = {
                 fragmentManager.setFragmentResultListener(
                     VideoOptionsBottomSheet.VIDEO_OPTIONS_SHEET_REQUEST_KEY,
                     activity
                 ) { _, _ ->
-                    notifyItemChanged(position)
+                    notifyItemChanged(holder.bindingAdapterPosition)
                 }
                 val sheet = VideoOptionsBottomSheet()
                 sheet.arguments = bundleOf(IntentData.streamItem to video)
                 sheet.show(fragmentManager, VideoCardsAdapter::class.java.name)
+            }
+
+            btnVideoOptions.setOnClickListener {
+                openOptions()
+            }
+
+            root.setOnLongClickListener {
+                openOptions()
                 true
             }
 

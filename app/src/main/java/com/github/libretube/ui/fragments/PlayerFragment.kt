@@ -10,6 +10,8 @@ import android.content.IntentFilter
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import android.graphics.Bitmap
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.media.session.PlaybackState
 import android.os.Bundle
 import android.os.Handler
@@ -116,6 +118,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.google.common.util.concurrent.ListenableFuture
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
@@ -542,6 +545,32 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
             onBackPressedCallback.isEnabled = isMiniPlayerVisible != true
         }
 
+        if (ThemeHelper.isDarkMode(requireContext())) {
+            val baseBg = ThemeHelper.getThemeColor(requireContext(), android.R.attr.colorBackground)
+            binding.playerScrollView.background = GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                intArrayOf(Color.argb(46, 200, 36, 36), baseBg, baseBg)
+            )
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                while (true) {
+                    if (
+                        ::playerController.isInitialized &&
+                        commonPlayerViewModel.isMiniPlayerVisible.value == true &&
+                        playerController.duration > 0
+                    ) {
+                        val progress = ((playerController.currentPosition * 1000L) / playerController.duration)
+                            .toInt()
+                            .coerceIn(0, 1000)
+                        binding.miniPlayerProgress.progress = progress
+                    }
+                    delay(500)
+                }
+            }
+        }
+
         toggleVideoInfoVisibility(false)
     }
 
@@ -750,6 +779,10 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
         binding.relPlayerBackground.setOnClickListener {
             // start the background mode
             switchToAudioMode()
+        }
+
+        binding.relPlayerQueue.setOnClickListener {
+            PlayingQueueSheet().show(requireActivity().supportFragmentManager, null)
         }
 
         binding.relPlayerPip.isVisible = isPipAvailable()

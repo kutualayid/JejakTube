@@ -3,6 +3,12 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
+        android:id="@+id/action_queue"
+        android:icon="@drawable/ic_queue"
+        android:title="@string/queue"
+        app:showAsAction="ifRoom" />
+
+    <item
         android:id="@+id/action_search"
         android:focusableInTouchMode="true"
         android:icon="@drawable/ic_search"
@@ -23,6 +29,7 @@
     <item
         android:id="@+id/action_donate"
         android:title="@string/donate"
+        android:visible="false"
         app:showAsAction="never" />
 
     <item

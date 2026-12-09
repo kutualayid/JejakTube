@@ -2,6 +2,7 @@ package com.github.libretube.ui.sheets
 
 import android.annotation.SuppressLint
 import android.os.Bundle
+import android.text.format.DateUtils
 import android.view.View
 import androidx.core.os.bundleOf
 import androidx.fragment.app.setFragmentResult
@@ -61,6 +62,23 @@ class PlayingQueueSheet : ExpandedBottomSheet(R.layout.queue_bottom_sheet) {
             updateRepeatButton()
         }
         updateRepeatButton()
+        updateQueueHeader()
+
+        binding.shuffle.setOnClickListener {
+            val streams = PlayingQueue.getStreams()
+            val currentIndex = PlayingQueue.currentIndex()
+            val toShuffle = streams.filterIndexed { queueIndex, _ ->
+                queueIndex > currentIndex
+            }
+            if (toShuffle.isNotEmpty()) {
+                val newQueue = streams
+                    .filter { it !in toShuffle }
+                    .plus(toShuffle.shuffled())
+                PlayingQueue.setStreams(newQueue)
+                adapter.notifyDataSetChanged()
+                updateQueueHeader()
+            }
+        }
 
         binding.clearQueue.setOnClickListener {
             MaterialAlertDialogBuilder(requireContext())
@@ -72,6 +90,7 @@ class PlayingQueueSheet : ExpandedBottomSheet(R.layout.queue_bottom_sheet) {
                             .filterIndexed { index, _ -> index == currentIndex }
                     )
                     adapter.notifyDataSetChanged()
+                    updateQueueHeader()
                 }
                 .setNegativeButton(R.string.cancel, null)
                 .show()
@@ -99,12 +118,21 @@ class PlayingQueueSheet : ExpandedBottomSheet(R.layout.queue_bottom_sheet) {
                 PlayingQueue.remove(position)
                 adapter.notifyItemRemoved(position)
                 adapter.notifyItemRangeChanged(position, adapter.itemCount)
+                updateQueueHeader()
             },
             onDragListener = { from, to ->
                 PlayingQueue.move(from, to)
                 adapter.notifyItemMoved(from, to)
             }
         )
+    }
+
+    private fun updateQueueHeader() {
+        val binding = _binding ?: return
+        val streams = PlayingQueue.getStreams()
+        val totalSeconds = streams.sumOf { (it.duration ?: 0L).coerceAtLeast(0L) }
+        val durationText = DateUtils.formatElapsedTime(totalSeconds)
+        binding.queueHeaderMeta.text = getString(R.string.queue_summary, streams.size, durationText)
     }
 
     private fun updateRepeatButton() {
@@ -150,6 +178,7 @@ class PlayingQueueSheet : ExpandedBottomSheet(R.layout.queue_bottom_sheet) {
                 }
                 PlayingQueue.setStreams(newQueue)
                 _binding?.optionsRecycler?.adapter?.notifyDataSetChanged()
+                updateQueueHeader()
             }
             .show()
     }
