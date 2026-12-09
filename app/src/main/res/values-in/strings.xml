@@ -560,4 +560,6 @@
     <string name="queue_empty">Antrean masih kosong</string>
     <string name="for_you">Untuk Anda</string>
     <string name="queue_summary">%1$d video • %2$s</string>
+    <string name="added_to_play_next">Diputar berikutnya</string>
+    <string name="added_to_queue">Ditambahkan ke antrean</string>
 </resources>

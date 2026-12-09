@@ -92,7 +92,7 @@ class VideoOptionsBottomSheet : BaseBottomSheet() {
             VideoBottomSheetItem.PlayNext -> {
                 PlayingQueue.queueMode = PlayingQueueMode.ONLINE
                 PlayingQueue.addAsNext(streamItem)
-                context?.toastFromMainDispatcher(R.string.playing_next)
+                context?.toastFromMainDispatcher(R.string.added_to_play_next)
             }
 
             VideoBottomSheetItem.AddToQueue -> {

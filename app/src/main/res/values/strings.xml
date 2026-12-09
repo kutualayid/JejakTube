@@ -579,7 +579,7 @@
     <string name="comment_verified">Verified</string>
     <string name="comment_pinned">Pinned</string>
     <string name="added_to_queue">Added to queue</string>
-    <string name="playing_next">Playing next</string>
+    <string name="added_to_play_next">Playing next</string>
     <string name="resume_queue">Resume queue (%1$d)</string>
     <string name="home_filter_all">All</string>
     <string name="tooltip_next">Next video</string>

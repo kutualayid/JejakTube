@@ -86,7 +86,7 @@ class VideosAdapter(
             btnPlayNext.setOnClickListener {
                 PlayingQueue.queueMode = PlayingQueueMode.ONLINE
                 PlayingQueue.addAsNext(video)
-                Toast.makeText(context, R.string.playing_next, Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, R.string.added_to_play_next, Toast.LENGTH_SHORT).show()
             }
             btnAddQueue.setOnClickListener {
                 PlayingQueue.queueMode = PlayingQueueMode.ONLINE
