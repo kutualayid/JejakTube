@@ -564,7 +564,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
                         val progress = ((playerController.currentPosition * 1000L) / playerController.duration)
                             .toInt()
                             .coerceIn(0, 1000)
-                        binding.miniPlayerProgress.progress = progress
+                        binding.miniPlayerProgress?.progress = progress
                     }
                     delay(500)
                 }
@@ -734,11 +734,11 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
             if (::playerController.isInitialized) playerController.togglePlayPauseState()
         }
 
-        binding.nextImageView.setOnClickListener {
+        binding.nextImageView?.setOnClickListener {
             if (::playerController.isInitialized) playNextVideo()
         }
 
-        binding.queueImageView.setOnClickListener {
+        binding.queueImageView?.setOnClickListener {
             PlayingQueueSheet().show(requireActivity().supportFragmentManager, null)
         }
 
@@ -781,7 +781,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
             switchToAudioMode()
         }
 
-        binding.relPlayerQueue.setOnClickListener {
+        binding.relPlayerQueue?.setOnClickListener {
             PlayingQueueSheet().show(requireActivity().supportFragmentManager, null)
         }
 
