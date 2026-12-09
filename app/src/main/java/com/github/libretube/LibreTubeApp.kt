@@ -10,6 +10,7 @@ import com.github.libretube.helpers.NotificationHelper
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.helpers.ShortcutHelper
 import com.github.libretube.util.ExceptionHandler
+import com.github.libretube.util.PlayingQueue
 
 class LibreTubeApp : Application() {
     override fun onCreate() {
@@ -26,6 +27,7 @@ class LibreTubeApp : Application() {
          */
         PreferenceHelper.initialize(applicationContext)
         PreferenceHelper.migrate()
+        PlayingQueue.restoreQueue()
 
         /**
          * Set the api and the auth api url

@@ -3,11 +3,13 @@ package com.github.libretube.ui.adapters
 import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.core.os.bundleOf
 import androidx.core.view.isGone
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.recyclerview.widget.ListAdapter
+import com.github.libretube.R
 import com.github.libretube.api.SponsorBlockLabelHelper
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.constants.IntentData
@@ -26,6 +28,8 @@ import com.github.libretube.ui.extensions.setWatchProgressLength
 import com.github.libretube.ui.sheets.VideoOptionsBottomSheet
 import com.github.libretube.ui.viewholders.VideoCardsViewHolder
 import com.github.libretube.util.DeArrowUtil
+import com.github.libretube.util.PlayingQueue
+import com.github.libretube.util.PlayingQueueMode
 import com.github.libretube.util.TextUtils
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -112,6 +116,18 @@ class VideoCardsAdapter(private val columnWidthDp: Float? = null) :
             }
             root.setOnClickListener {
                 NavigationHelper.navigateVideo(root.context, PlayerData(videoId))
+            }
+
+            btnPlayNext.setOnClickListener {
+                PlayingQueue.queueMode = PlayingQueueMode.ONLINE
+                PlayingQueue.addAsNext(video)
+                Toast.makeText(context, R.string.playing_next, Toast.LENGTH_SHORT).show()
+            }
+
+            btnAddQueue.setOnClickListener {
+                PlayingQueue.queueMode = PlayingQueueMode.ONLINE
+                PlayingQueue.add(video)
+                Toast.makeText(context, R.string.added_to_queue, Toast.LENGTH_SHORT).show()
             }
 
             root.setOnLongClickListener {

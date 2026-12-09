@@ -165,6 +165,9 @@
         android:layout_marginHorizontal="8dp"
         android:layout_marginTop="6dp"
         android:orientation="horizontal"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintEnd_toStartOf="@id/quick_queue_actions"
+        app:layout_constraintHorizontal_bias="0"
         app:layout_constraintStart_toStartOf="@+id/guideline"
         app:layout_constraintTop_toBottomOf="@id/video_info_container">
 
@@ -191,6 +194,41 @@
             android:ellipsize="end"
             tools:text="Uploader name"
             android:maxLines="1" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/quick_queue_actions"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/channel_container"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/channel_container">
+
+        <ImageView
+            android:id="@+id/btn_play_next"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/play_next"
+            android:padding="4dp"
+            android:src="@drawable/ic_playlist"
+            android:tooltipText="@string/play_next"
+            app:tint="?android:attr/textColorSecondary" />
+
+        <ImageView
+            android:id="@+id/btn_add_queue"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginStart="2dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/add_to_queue"
+            android:padding="4dp"
+            android:src="@drawable/ic_queue"
+            android:tooltipText="@string/add_to_queue"
+            app:tint="?android:attr/textColorSecondary" />
 
     </LinearLayout>
 

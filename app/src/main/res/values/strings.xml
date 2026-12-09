@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">LibreTube</string>
+    <string name="app_name" translatable="false">JejakTube</string>
     <string name="startpage">Home</string>
     <string name="subscriptions">Subscriptions</string>
     <string name="library">Library</string>
@@ -578,4 +578,10 @@
     <string name="import_temp_playlist_summary">Do you want to create a new playlist named \'%1$s\'? The playlist will contain %2$d videos.</string>
     <string name="comment_verified">Verified</string>
     <string name="comment_pinned">Pinned</string>
+    <string name="added_to_queue">Added to queue</string>
+    <string name="playing_next">Playing next</string>
+    <string name="resume_queue">Resume queue (%1$d)</string>
+    <string name="home_filter_all">All</string>
+    <string name="tooltip_next">Next video</string>
+    <string name="tooltip_queue">Queue</string>
 </resources>

@@ -78,7 +78,7 @@ open class OfflinePlayerService : AbstractPlayerService() {
         noInternetService = args.getBoolean(IntentData.noInternet, false)
         isAudioOnlyPlayer = args.getBoolean(IntentData.audioOnly, false)
 
-        PlayingQueue.clear()
+        PlayingQueue.clear(persist = false)
 
         this.videoId = if (playerData.shuffle) {
             withContext(Dispatchers.IO) {

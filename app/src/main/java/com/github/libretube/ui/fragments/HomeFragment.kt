@@ -19,7 +19,10 @@ import com.github.libretube.constants.PreferenceKeys.HOME_TAB_CONTENT
 import com.github.libretube.databinding.FragmentHomeBinding
 import com.github.libretube.db.obj.PlaylistBookmark
 import com.github.libretube.enums.PlaylistType
+import com.github.libretube.extensions.toID
+import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.PreferenceHelper
+import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.ui.activities.SettingsActivity
 import com.github.libretube.ui.adapters.CarouselPlaylist
 import com.github.libretube.ui.adapters.CarouselPlaylistAdapter
@@ -27,9 +30,12 @@ import com.github.libretube.ui.adapters.VideoCardsAdapter
 import com.github.libretube.ui.models.HomeViewModel
 import com.github.libretube.ui.models.SubscriptionsViewModel
 import com.github.libretube.ui.models.TrendsViewModel
+import com.github.libretube.util.PlayingQueue
+import com.github.libretube.util.PlayingQueueMode
 import com.google.android.material.carousel.CarouselLayoutManager
 import com.google.android.material.carousel.CarouselSnapHelper
 import com.google.android.material.carousel.UncontainedCarouselStrategy
+import com.google.android.material.chip.Chip
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 
@@ -156,10 +162,14 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         binding.changeInstance.setOnClickListener {
             redirectToIntentSettings()
         }
+
+        setupHomeFilterChips()
+        updateResumeQueueChip()
     }
 
     override fun onResume() {
         super.onResume()
+        updateResumeQueueChip()
 
         // Avoid re-fetching when re-entering the screen if it was loaded successfully, except when
         // the value of trending region has changed
@@ -302,6 +312,68 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             putExtra(SettingsActivity.REDIRECT_KEY, SettingsActivity.REDIRECT_TO_INTENT_SETTINGS)
         }
         startActivity(settingsIntent)
+    }
+
+    private fun setupHomeFilterChips() {
+        val chipGroup = binding.homeFilterChips
+        chipGroup.removeAllViews()
+
+        val allChip = Chip(requireContext()).apply {
+            id = View.generateViewId()
+            text = getString(R.string.home_filter_all)
+            isCheckable = true
+            isChecked = true
+            setOnClickListener {
+                binding.featuredTV.isVisible = homeViewModel.feed.value != null
+                binding.featuredRV.isVisible = homeViewModel.feed.value != null
+                binding.watchingTV.isVisible = homeViewModel.continueWatching.value != null
+                binding.watchingRV.isVisible = homeViewModel.continueWatching.value != null
+                binding.trendingTV.isVisible = homeViewModel.trending.value != null
+                binding.trendingRV.isVisible = homeViewModel.trending.value != null
+                binding.bookmarksTV.isVisible = homeViewModel.bookmarks.value != null
+                binding.bookmarksRV.isVisible = homeViewModel.bookmarks.value != null
+                binding.playlistsTV.isVisible = homeViewModel.playlists.value != null
+                binding.playlistsRV.isVisible = homeViewModel.playlists.value != null
+            }
+        }
+        chipGroup.addView(allChip)
+
+        val currentCategory = PreferenceHelper.getString(
+            PreferenceKeys.TRENDING_CATEGORY,
+            TrendingCategory.GAMING.name
+        )
+        MediaServiceRepository.instance.getTrendingCategories().forEach { category ->
+            val chip = Chip(requireContext()).apply {
+                id = View.generateViewId()
+                text = getString(category.titleRes)
+                isCheckable = true
+                tag = category.name
+                setOnClickListener {
+                    if (currentCategory != category.name || homeViewModel.trending.value?.first != category) {
+                        PreferenceHelper.putString(PreferenceKeys.TRENDING_CATEGORY, category.name)
+                        fetchHomeFeed()
+                    }
+                }
+            }
+            chipGroup.addView(chip)
+        }
+    }
+
+    private fun updateResumeQueueChip() {
+        if (_binding == null) return
+        val hasQueue = PlayingQueue.isNotEmpty() && PlayingQueue.queueMode == PlayingQueueMode.ONLINE
+        binding.resumeQueueChip.isVisible = hasQueue
+        if (hasQueue) {
+            binding.resumeQueueChip.text = getString(R.string.resume_queue, PlayingQueue.size())
+            binding.resumeQueueChip.setOnClickListener {
+                val videoId = (PlayingQueue.getCurrent() ?: PlayingQueue.getStreams().firstOrNull())
+                    ?.url?.toID() ?: return@setOnClickListener
+                NavigationHelper.navigateVideo(
+                    requireContext(),
+                    PlayerData(videoId, keepQueue = true)
+                )
+            }
+        }
     }
 
     private fun makeVisible(vararg views: View) {

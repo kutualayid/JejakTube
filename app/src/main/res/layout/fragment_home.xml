@@ -26,6 +26,44 @@
                 android:orientation="vertical"
                 android:paddingBottom="10dp">
 
+                <HorizontalScrollView
+                    android:id="@+id/home_chips_scroll"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clipToPadding="false"
+                    android:paddingHorizontal="12dp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="4dp"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/resume_queue_chip"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="8dp"
+                            android:visibility="gone"
+                            app:chipIcon="@drawable/ic_queue"
+                            tools:text="Resume queue (3)"
+                            tools:visibility="visible" />
+
+                        <com.google.android.material.chip.ChipGroup
+                            android:id="@+id/home_filter_chips"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            app:selectionRequired="true"
+                            app:singleLine="true"
+                            app:singleSelection="true" />
+
+                    </LinearLayout>
+
+                </HorizontalScrollView>
+
                 <LinearLayout
                     android:id="@+id/featuredTV"
                     android:layout_width="match_parent"

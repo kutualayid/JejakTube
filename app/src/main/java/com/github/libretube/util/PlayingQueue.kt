@@ -1,6 +1,8 @@
 package com.github.libretube.util
 
 import androidx.media3.common.Player
+import com.github.libretube.LibreTubeApp
+import com.github.libretube.api.JsonHelper
 import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.PlaylistsHelper
 import com.github.libretube.api.obj.StreamItem
@@ -11,10 +13,25 @@ import com.github.libretube.extensions.toID
 import com.github.libretube.helpers.PlayerHelper
 import com.github.libretube.obj.ChannelIdentifier
 import com.github.libretube.util.PlayingQueue.queueMode
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.encodeToString
+import java.io.File
 import java.util.Collections
 
 object PlayingQueue {
+    @Serializable
+    private data class PersistedQueueState(
+        val items: List<StreamItem> = emptyList(),
+        val currentVideoId: String? = null
+    )
+
+    private const val QUEUE_FILE_NAME = "jejaktube_playing_queue.json"
+    private val persistLock = Any()
+
     // queue is a synchronized list to be safely accessible from different coroutine threads
     private val queue = Collections.synchronizedList(mutableListOf<StreamItem>())
     private var currentStream: StreamItem? = null
@@ -34,6 +51,41 @@ object PlayingQueue {
             PlayerHelper.repeatMode = value
         }
 
+    private fun persistQueue() {
+        if (queueMode != PlayingQueueMode.ONLINE) return
+        val snapshot = synchronized(queue) {
+            PersistedQueueState(
+                items = queue.toList(),
+                currentVideoId = currentStream?.url?.toID()
+            )
+        }
+        CoroutineScope(Dispatchers.IO).launch {
+            synchronized(persistLock) {
+                runCatching {
+                    File(LibreTubeApp.instance.filesDir, QUEUE_FILE_NAME)
+                        .writeText(JsonHelper.json.encodeToString(snapshot))
+                }
+            }
+        }
+    }
+
+    fun restoreQueue() {
+        val file = File(LibreTubeApp.instance.filesDir, QUEUE_FILE_NAME)
+        if (!file.exists()) return
+        runCatching {
+            val state = JsonHelper.json.decodeFromString<PersistedQueueState>(file.readText())
+            synchronized(queue) {
+                if (queue.isEmpty() && state.items.isNotEmpty()) {
+                    queue.addAll(state.items)
+                    currentStream = state.items.firstOrNull {
+                        it.url?.toID() == state.currentVideoId
+                    } ?: state.items.firstOrNull()
+                    queueMode = PlayingQueueMode.ONLINE
+                }
+            }
+        }
+    }
+
     private fun clearJobs() {
         queueJobs.forEach {
             it.cancel()
@@ -41,10 +93,13 @@ object PlayingQueue {
         queueJobs.clear()
     }
 
-    fun clear() {
+    fun clear(persist: Boolean = true) {
         clearJobs()
-        queue.clear()
-        currentStream = null
+        synchronized(queue) {
+            queue.clear()
+            currentStream = null
+        }
+        if (persist) persistQueue()
     }
 
     /**
@@ -55,7 +110,7 @@ object PlayingQueue {
     fun clearAfterCurrent() {
         clearJobs()
         synchronized(queue) {
-            val newQueue = queue.filterIndexed { index, item -> index <= currentIndex() }
+            val newQueue = queue.filterIndexed { index, _ -> index <= currentIndex() }
             setStreams(newQueue)
         }
     }
@@ -67,15 +122,31 @@ object PlayingQueue {
         for (stream in streamItem) {
             if ((skipExisting && contains(stream)) || stream.title.isNullOrBlank()) continue
 
-            queue.remove(stream)
+            val streamId = stream.url?.toID()
+            if (streamId != null) {
+                queue.removeAll { it.url?.toID() == streamId }
+            } else {
+                queue.remove(stream)
+            }
             queue.add(stream)
         }
+        persistQueue()
     }
 
     fun addAsNext(streamItem: StreamItem) = synchronized(queue) {
-        if (currentStream == streamItem) return
-        if (queue.contains(streamItem)) queue.remove(streamItem)
-        queue.add(currentIndex() + 1, streamItem)
+        val streamId = streamItem.url?.toID()
+        if (streamId != null && currentStream?.url?.toID() == streamId) return@synchronized
+        if (currentStream == streamItem) return@synchronized
+
+        if (streamId != null) {
+            queue.removeAll { it.url?.toID() == streamId }
+        } else {
+            queue.remove(streamItem)
+        }
+        val insertIndex = if (queue.isEmpty()) 0 else (currentIndex() + 1).coerceAtMost(queue.size)
+        queue.add(insertIndex, streamItem)
+        if (currentStream == null) currentStream = streamItem
+        persistQueue()
     }
 
     // return the next item, or if repeating enabled and no video left, the first one of the queue
@@ -105,7 +176,11 @@ object PlayingQueue {
     fun updateCurrent(streamItem: StreamItem) = synchronized(queue) {
         currentStream = streamItem
 
-        if (!contains(streamItem)) add(streamItem)
+        if (!contains(streamItem)) {
+            add(streamItem)
+        } else {
+            persistQueue()
+        }
     }
 
     fun isNotEmpty() = queue.isNotEmpty()
@@ -133,15 +208,17 @@ object PlayingQueue {
         queue.clear()
 
         queue.addAll(streams)
+        persistQueue()
     }
 
     fun remove(index: Int) = synchronized(queue) {
         queue.removeAt(index)
-        return@synchronized
+        persistQueue()
     }
 
     fun move(from: Int, to: Int) = synchronized(queue) {
         queue.move(from, to)
+        persistQueue()
     }
 
     /**

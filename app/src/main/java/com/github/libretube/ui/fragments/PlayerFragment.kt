@@ -106,6 +106,7 @@ import com.github.libretube.ui.models.CommentsViewModel
 import com.github.libretube.ui.models.CommonPlayerViewModel
 import com.github.libretube.ui.models.PlayerViewModel
 import com.github.libretube.ui.sheets.CommentsSheet
+import com.github.libretube.ui.sheets.PlayingQueueSheet
 import com.github.libretube.util.OfflineTimeFrameReceiver
 import com.github.libretube.util.OnlineTimeFrameReceiver
 import com.github.libretube.util.PlayingQueue
@@ -702,6 +703,14 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
 
         binding.playImageView.setOnClickListener {
             if (::playerController.isInitialized) playerController.togglePlayPauseState()
+        }
+
+        binding.nextImageView.setOnClickListener {
+            if (::playerController.isInitialized) playNextVideo()
+        }
+
+        binding.queueImageView.setOnClickListener {
+            PlayingQueueSheet().show(requireActivity().supportFragmentManager, null)
         }
 
         activity?.supportFragmentManager

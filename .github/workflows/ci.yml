@@ -51,11 +51,11 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v6
         with:
-          name: app
-          path: app/build/outputs/apk/debug/app-debug-signed.apk
+          name: JejakTube-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
 
   release-nightly:
-    if: github.ref_name == 'master'
+    if: github.repository == 'libre-tube/LibreTube' && github.ref_name == 'master'
     permissions:
       contents: write
     runs-on: ubuntu-latest

@@ -90,11 +90,15 @@ class VideoOptionsBottomSheet : BaseBottomSheet() {
             }
 
             VideoBottomSheetItem.PlayNext -> {
+                PlayingQueue.queueMode = PlayingQueueMode.ONLINE
                 PlayingQueue.addAsNext(streamItem)
+                context?.toastFromMainDispatcher(R.string.playing_next)
             }
 
             VideoBottomSheetItem.AddToQueue -> {
+                PlayingQueue.queueMode = PlayingQueueMode.ONLINE
                 PlayingQueue.add(streamItem)
+                context?.toastFromMainDispatcher(R.string.added_to_queue)
             }
 
             VideoBottomSheetItem.MarkAsWatched -> {
@@ -191,8 +195,8 @@ class VideoOptionsBottomSheet : BaseBottomSheet() {
         val optionsList: MutableList<VideoBottomSheetItem> =
             mutableListOf(VideoBottomSheetItem.PlayOnBackground)
 
-        // Check whether the player is running and add queue options
-        if (PlayingQueue.isNotEmpty() && PlayingQueue.queueMode == PlayingQueueMode.ONLINE) {
+        // Check whether online queue mode is active and add queue options
+        if (PlayingQueue.queueMode == PlayingQueueMode.ONLINE) {
             optionsList += VideoBottomSheetItem.PlayNext
             optionsList += VideoBottomSheetItem.AddToQueue
         }

@@ -198,6 +198,34 @@
         app:layout_constraintTop_toTopOf="@id/main_container" />
 
     <ImageView
+        android:id="@+id/queue_imageView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:alpha="0"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:padding="8dp"
+        android:src="@drawable/ic_queue"
+        android:tooltipText="@string/tooltip_queue"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@+id/close_imageView"
+        app:layout_constraintEnd_toStartOf="@+id/close_imageView"
+        app:layout_constraintTop_toTopOf="@+id/close_imageView" />
+
+    <ImageView
+        android:id="@+id/next_imageView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:alpha="0"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:padding="8dp"
+        android:src="@drawable/ic_next"
+        android:tooltipText="@string/tooltip_next"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@+id/close_imageView"
+        app:layout_constraintEnd_toStartOf="@+id/queue_imageView"
+        app:layout_constraintTop_toTopOf="@+id/close_imageView" />
+
+    <ImageView
         android:id="@+id/play_imageView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -208,7 +236,7 @@
         android:tooltipText="@string/tooltip_play"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="@+id/close_imageView"
-        app:layout_constraintEnd_toStartOf="@+id/close_imageView"
+        app:layout_constraintEnd_toStartOf="@+id/next_imageView"
         app:layout_constraintTop_toTopOf="@+id/close_imageView" />
 
     <TextView
