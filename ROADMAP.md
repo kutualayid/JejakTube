@@ -59,6 +59,10 @@
   - Mini-player tipis `56dp` dengan judul, kontrol Play/Pause/Next/Queue/Close, serta garis merah progress bar `2dp` di bagian bawah.
   - Peningkatan `PlayingQueueSheet`: header ringkasan jumlah video & total durasi serta tombol 1-tap **Shuffle Queue** di panel kontrol bawah.
 
+### F. Bugfix & Polish UI (Fase 3.1)
+- [x] Perbaiki ukuran video kecil di pojok kiri atas saat pertama kali membuka video (sinkronisasi state awal `MotionLayout` & `SurfaceView`).
+- [x] Perbaiki background judul/channel player yang tembus ke Beranda (warna *Ambient Mode* 100% opaque).
+
 ---
 
 ## Fase 4 — Optimasi, Signing & Rilis Stabil (`[ ]` Direncanakan)

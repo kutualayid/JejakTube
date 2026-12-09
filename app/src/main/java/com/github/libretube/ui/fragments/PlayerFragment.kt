@@ -546,10 +546,12 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
         }
 
         if (ThemeHelper.isDarkMode(requireContext())) {
-            val baseBg = ThemeHelper.getThemeColor(requireContext(), android.R.attr.colorBackground)
+            val rawBg = ThemeHelper.getThemeColor(requireContext(), android.R.attr.colorBackground)
+            val opaqueBg = if (Color.alpha(rawBg) == 0) 0xFF0F0F0F.toInt() else (rawBg or 0xFF000000.toInt())
+            val ambientTop = Color.rgb(38, 16, 16)
             binding.playerScrollView.background = GradientDrawable(
                 GradientDrawable.Orientation.TOP_BOTTOM,
-                intArrayOf(Color.argb(46, 200, 36, 36), baseBg, baseBg)
+                intArrayOf(ambientTop, opaqueBg, opaqueBg)
             )
         }
 
@@ -679,6 +681,12 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
 
                     // clear search bar focus to avoid keyboard popups
                     baseActivity.clearSearchViewFocus()
+
+                    binding.player.post {
+                        if (_binding == null) return@post
+                        binding.player.requestLayout()
+                        binding.player.videoSurfaceView?.requestLayout()
+                    }
                 } else if (currentId == transitionEndId) {
                     commonPlayerViewModel.isMiniPlayerVisible.value = true
                     // disable captions temporarily
@@ -704,8 +712,17 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
                 }
             }
 
-        binding.playerMotionLayout.progress = 1F
-        binding.playerMotionLayout.transitionToStart()
+        binding.playerMotionLayout.progress = 0F
+        commonPlayerViewModel.isMiniPlayerVisible.value = false
+        baseActivity.setPlayerContainerProgress(0f)
+        commonPlayerViewModel.setSheetExpand(true)
+        baseActivity.clearSearchViewFocus()
+        binding.player.post {
+            if (_binding == null) return@post
+            binding.player.requestLayout()
+            binding.player.videoSurfaceView?.requestLayout()
+            updateMaxSheetHeight()
+        }
 
         val activity = requireActivity()
         PictureInPictureCompat.setPictureInPictureParams(activity, pipParams)
